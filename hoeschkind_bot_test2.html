@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>Hoeschkind Bot Demo</title>
+<style>
+  body { font-family: Arial; background:#f2f2f2; padding:20px; }
+  #botBox { width:100%; max-width:400px; background:white; padding:15px; border-radius:10px; margin:auto; }
+  #log { height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px; border-radius:5px; margin-bottom:10px; }
+  .msgUser { text-align:right; color:#333; margin-bottom:8px; }
+  .msgBot { text-align:left; color:#007bff; margin-bottom:8px; }
+  button { padding:10px; margin:5px 0; width:100%; border-radius:6px; border:0; background:#007bff; color:white; }
+  #inputBox { width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; margin-top:5px; }
+  #sendBtn { width:100%; margin-top:5px; padding:10px; background:#28a745; color:white; border:0; border-radius:6px; }
+</style>
+</head>
+
+<body>
+<div id="botBox">
+  <h2>Hoeschkind Kundenservice Bot</h2>
+
+  <div id="log"></div>
+
+  <input id="inputBox" type="text" placeholder="Deine Frage..." />
+  <button id="sendBtn">Senden</button>
+
+  <h3>Test-Buttons</h3>
+  <button onclick="simulate('Wann habt ihr offen?')">Öffnungszeiten testen</button>
+  <button onclick="simulate('Kann ich reservieren?')">Reservierung testen</button>
+  <button onclick="simulate('Habt ihr Dry Aged Steak?')">Steak-Frage testen</button>
+  <button onclick="simulate('Wo seid ihr?')">Standort testen</button>
+  <button onclick="simulate('Wie baut man ein Flugzeug?')">Unbekannte Frage testen</button>
+</div>
+
+<script>
+  const log = document.getElementById("log");
+  const input = document.getElementById("inputBox");
+  const sendBtn = document.getElementById("sendBtn");
+
+  function addBot(msg) {
+    log.innerHTML += `<div class="msgBot">🤖 ${msg}</div>`;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function addUser(msg) {
+    log.innerHTML += `<div class="msgUser">👤 ${msg}</div>`;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function answer(question) {
+    const q = question.toLowerCase();
+
+    if (q.includes("offen") || q.includes("öffnungszeiten"))
+      return "Wir haben täglich von 11:00 bis 23:00 Uhr geöffnet.";
+
+    if (q.includes("reserv"))
+      return "Reservierungen sind jederzeit möglich – einfach telefonisch oder per Mail.";
+
+    if (q.includes("steak") || q.includes("dry"))
+      return "Ja, wir haben verschiedene Dry-Aged Steaks im Angebot.";
+
+    if (q.includes("wo") || q.includes("adresse") || q.includes("ort"))
+      return "Wir befinden uns im Herzen von Dortmund, direkt am Phoenix-See.";
+
+    return "Tut mir leid, das weiß ich noch nicht. Bitte kontaktiere info@hoeschkind.de.";
+  }
+
+  sendBtn.onclick = () => {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addUser(text);
+    setTimeout(() => addBot(answer(text)), 300);
+
+    input.value = "";
+  };
+
+  function simulate(text) {
+    addUser(text);
+    setTimeout(() => addBot(answer(text)), 300);
+  }
+</script>
+
+</body>
+</html>
